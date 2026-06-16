@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нигерийское и Египетское Наследие | Cinematic Experience</title>
+    
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- خطوط حديثة: Montserrat للروسية و Tajawal للعربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="custom-cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <audio id="audio-nexus" loop><source src="assets/audio/nexus-bgm.mp3" type="audio/mpeg"></audio>
+    <audio id="audio-egypt" loop><source src="assets/audio/egypt-bgm.mp3" type="audio/mpeg"></audio>
+    <audio id="audio-africa" loop><source src="assets/audio/nigeria-bgm.mp3" type="audio/mpeg"></audio>
+
+    <!-- شاشة التحميل والدخول -->
+    <div id="intro-screen" class="intro-overlay">
+        
+        <!-- تم حذف أزرار اللغة القديمة من الأعلى -->
+
+        <div class="intro-bg" style="background-image: url('assets/images/africa-sunset.jpg');"></div>
+        <div class="intro-content">
+            <h1 id="intro-title" class="text-glow">ROOTS</h1>
+            <p id="intro-subtitle" class="realm-intro">Загрузка...</p>
+            
+            <button id="start-btn" class="start-btn glass-panel" onclick="startExperience()">
+                <span id="start-btn-text">Начать Погружение</span>
+            </button>
+
+            <!-- محول اللغة الجديد (الكبسولة الزجاجية) -->
+            <div class="modern-lang-switcher reveal-element visible">
+                <button onclick="changeLanguage('ru')" class="lang-btn active">RU</button>
+                <span class="divider">|</span>
+                <button onclick="changeLanguage('ar')" class="lang-btn">AR</button>
+            </div>
+        </div>
+    </div>
+
+    <header id="main-header" class="global-header hidden-element">
+        <div class="logo" onclick="switchRealm('nexus')">ROOTS</div>
+        
+        <div class="header-controls">
+            <button id="sound-toggle" class="sound-btn" onclick="toggleGlobalSound()">
+                <span id="sound-icon">🔇</span>
+            </button>
+            <div class="lang-switcher">
+                <button onclick="changeLanguage('ru')" class="active">RU</button>
+                <button onclick="changeLanguage('ar')">AR</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="realm-nexus" class="realm hidden-realm">
+        <div id="map-container">
+            <img src="assets/images/africa-gold.jpg" id="africa-map" alt="Africa Map">
+        </div>
+        
+        <div class="nexus-ui">
+            <h1 id="nexus-title" class="huge-title">Загрузка...</h1>
+            <p id="nexus-desc" class="nexus-subtitle">Загрузка...</p>
+            
+            <div class="portals-container">
+                <div class="portal-btn glass-panel" onclick="switchRealm('egypt')">
+                    <div class="portal-glow egypt-glow"></div>
+                    <h2 id="btn-egypt">🇪🇬 Древний Египет</h2>
+                    <p id="btn-egypt-desc">Исток цивилизации и наук</p>
+                </div>
+                <div class="portal-btn glass-panel" onclick="switchRealm('africa')">
+                    <div class="portal-glow africa-glow"></div>
+                    <h2 id="btn-africa">🇳🇬 Душа Нигерии</h2>
+                    <p id="btn-africa-desc">Ритм и наследие Западной Африки</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="realm-egypt" class="realm hidden-realm">
+        <div class="realm-bg" style="background-image: url('assets/images/egypt-bg.jpg');"></div>
+        <div class="realm-overlay dark-gold-overlay"></div>
+
+        <div class="realm-content">
+            <h1 id="egypt-main-title" class="realm-title">Египет: Колыбель Науки</h1>
+            <p id="egypt-intro" class="realm-intro">Египетская цивилизация заложила фундамент для европейского Возрождения. Знания, переданные через века, до сих пор живут в нашей науке.</p>
+
+            <div class="timeline-container">
+                <div class="timeline-item glass-panel reveal-element">
+                    <h3 id="egypt-med-title">Медицина (Имхотеп)</h3>
+                    <p id="egypt-med-text">Задолго до Гиппократа, Имхотеп заложил основы медицины. Папирус Эберса описывает хирургические операции и лекарства.</p>
+                </div>
+                <div class="timeline-item glass-panel reveal-element">
+                    <h3 id="egypt-arch-title">Инженерия</h3>
+                    <p id="egypt-arch-text">От идеально математической симметрии пирамид до сложных ирригационных систем — Египет научил мир строить вечность.</p>
+                </div>
+                <div class="timeline-item glass-panel reveal-element">
+                    <h3 id="egypt-phil-title">Философия и Астрономия</h3>
+                    <p id="egypt-phil-text">Точнейший солнечный календарь и глубокие размышления о мироздании вдохновили великих греческих мыслителей, таких как Платон.</p>
+                </div>
+            </div>
+
+            <div class="video-container glass-panel reveal-element">
+                <video class="egypt-promo-video" controls poster="assets/images/egypt-bg.jpg">
+                    <source src="assets/videos/egypt-promo.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+            </div>
+
+            <div class="egypt-gallery-section reveal-element" style="width: 100%; max-width: 1100px; margin-top: 60px;">
+                <h2 id="egypt-gallery-title" class="section-heading text-glow">Величие Древнего Египта</h2>
+                <div class="expand-gallery">
+                    <div class="panel active" style="background-color: #111; background-image: url('assets/images/egypt-pyramids.jpg');">
+                        <h3 id="egypt-img1-title">Пирамиды Гизы</h3>
+                    </div>
+                    <div class="panel" style="background-color: #111; background-image: url('assets/images/egypt-temple.jpg');">
+                        <h3 id="egypt-img2-title">Храмы Луксора</h3>
+                    </div>
+                    <div class="panel" style="background-color: #111; background-image: url('assets/images/egypt-statue.jpg');">
+                        <h3 id="egypt-img3-title">Фараоны</h3>
+                    </div>
+                    <div class="panel" style="background-color: #111; background-image: url('assets/images/egypt-papyrus.jpg');">
+                        <h3 id="egypt-img4-title">Древние Папирусы</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="back-btn glass-panel" onclick="switchRealm('nexus')">⟵ Назад</button>
+        </div>
+    </div>
+
+    <div id="realm-africa" class="realm hidden-realm">
+        <div class="realm-bg" style="background-image: url('assets/images/nigeria-bg.jpg');"></div>
+        <div class="realm-overlay deep-red-overlay"></div>
+
+        <div class="realm-content">
+            <h1 id="africa-main-title" class="realm-title">Нигерия: Ритм, Ткань и Бронза</h1>
+            <p id="africa-intro" class="realm-intro">Нигерия — культурный и исторический гигант Западной Африки. Эта земля стало домом для мощных древних цивилизаций и королевств, чье наследие — это не только артефакты, но и пульсирующий ритм музыки, великолепие королевских тканей и живые традиции, которые продолжают формировать идентичность всего континента.</p>
+
+            <div class="timeline-container">
+                <div class="timeline-item glass-panel reveal-element africa-glow-border">
+                    <h3 id="africa-kingdoms-title">Искусство Йоруба и Ритм</h3>
+                    <p id="africa-kingdoms-text">Музыка — это пульс Нигерии. Традиционные барабаны "talking drums" йоруба не просто инструменты, а средства коммуникации, передающие историю и духовные послания. Этот древний ритм продолжает жить в афробите, завоевывая мир.</p>
+                </div>
+                <div class="timeline-item glass-panel reveal-element africa-glow-border">
+                    <h3 id="africa-nok-title">Королевские Ткани Адшире</h3>
+                    <p id="africa-nok-text">Одежда в Нигерии — символ статуса и достоинства. Знаменитые ткани Адшире (Adire) с ручной росписью и королевские наряды Асо Оке (Aso Oke) — это живые архивы культурной идентичности и истории.</p>
+                </div>
+                <div class="timeline-item glass-panel reveal-element africa-glow-border">
+                    <h3 id="africa-benin-title">Бронзовые Мастера Бенина</h3>
+                    <p id="africa-benin-text">Художественное литье бронзы в королевстве Бенин достигло невероятных высот. Уникальные бронзовые маски и Бюсты Королей, созданные методом 'потерянного воска', — это не просто искусство, а священные реликвии, сохранившие облик древних правителей.</p>
+                </div>
+            </div>
+
+            <!-- قسم الفيديو السينمائي لنيجيريا -->
+            <div class="video-container glass-panel reveal-element africa-glow-border">
+                <video controls poster="assets/images/nigeria-bg.jpg" class="africa-promo-video">
+                    <source src="assets/videos/nigeria-promo.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+            </div>
+
+            <div class="cultural-grid reveal-element" style="margin-top: 60px;">
+                <div class="culture-card glass-panel africa-glow-border" style="background-image: url('assets/images/nigeria-art1.jpg');">
+                    <div class="culture-overlay"></div>
+                    <div class="culture-info">
+                        <h3 id="culture1-title">Барабаны Аше</h3>
+                        <p id="culture1-text">Искусство традиционного ритмо.</p>
+                    </div>
+                </div>
+                <div class="culture-card glass-panel africa-glow-border" style="background-image: url('assets/images/nigeria-art2.jpg');">
+                    <div class="culture-overlay"></div>
+                    <div class="culture-info">
+                        <h3 id="culture2-title">Королевский Наряд</h3>
+                        <p id="culture2-text">Ткани Асо Оке и великолепие нигерийского текстиля.</p>
+                    </div>
+                </div>
+                <div class="culture-card glass-panel africa-glow-border" style="background-image: url('assets/images/nigeria-art3.jpg');">
+                    <div class="culture-overlay"></div>
+                    <div class="culture-info">
+                        <h3 id="culture3-title">Бронза Бенина</h3>
+                        <p id="culture3-text">Мировые шедевры древнего литья.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="back-btn glass-panel" onclick="switchRealm('nexus')">⟵ Назад</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
